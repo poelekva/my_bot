@@ -63,7 +63,17 @@ def generate_launch_description():
     ros_gz_image_bridge = Node(
         package="ros_gz_image",
         executable="image_bridge",
-        arguments=["/camera/image_raw"]
+        arguments=["/camera/image", "/camera/depth_image"]
+    )
+
+    # Separate bridge for the camera point cloud: Gazebo labels it camera_link_optical,
+    # but its points are X-forward, so relabel it as camera_link
+    camera_points_bridge = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        name="camera_points_bridge",
+        arguments=["/camera/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked"],
+        parameters=[{"override_frame_id": "camera_link"}],
     )
 
 
@@ -74,5 +84,6 @@ def generate_launch_description():
         gazebo,
         spawn_entity,
         ros_gz_bridge,
-        ros_gz_image_bridge
+        ros_gz_image_bridge,
+        camera_points_bridge
     ])
