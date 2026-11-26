@@ -1,0 +1,15 @@
+twist_mux:
+  ros__parameters:
+
+    use_stamped: true
+
+    topics:
+      keyboard:
+        topic   : cmd_vel_keyboard
+        timeout : 0.5
+        priority: 90
+
+      ipad:
+        topic: cmd_vel_ipad
+        timeout: 0.5
+        priority: 50

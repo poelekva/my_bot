@@ -38,7 +38,7 @@ def generate_launch_description():
     gazebo = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(
                     get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')]),
-                    launch_arguments={'gz_args': ['-r -v4 ', world], 'on_exit_shutdown': 'true'}.items()
+                    launch_arguments={'gz_args': ['-s -r -v4 ', world], 'on_exit_shutdown': 'true'}.items()
              )
 
     # Run the spawner node from the ros_gz_sim package. The entity name doesn't really matter if you only have a single robot.
@@ -92,6 +92,24 @@ def generate_launch_description():
         arguments=["joint_broad"],
     )
 
+    twist_mux_config = os.path.join(get_package_share_directory(package_name), 'config', 'twist_mux.yaml')
+    
+    twist_mux = Node(
+        package='twist_mux',
+        executable='twist_mux',
+        output='screen',
+        remappings={('/cmd_vel_out', '/cmd_vel')},
+        parameters=[
+            {'use_sim_time': True},
+            twist_mux_config])
+
+    # Converts Foxglove's Twist (unstamped) to TwistStamped for twist_mux
+    twist_stamper = Node(
+        package='twist_stamper',
+        executable='twist_stamper',
+        parameters=[{'use_sim_time': True, 'frame_id': 'base_link'}],
+        remappings=[('cmd_vel_in', '/cmd_vel_foxglove'),
+                    ('cmd_vel_out', '/cmd_vel_ipad')],)
 
     # Launch them all!
     return LaunchDescription([
@@ -103,5 +121,7 @@ def generate_launch_description():
         ros_gz_image_bridge,
         camera_points_bridge,
         diff_drive_spawner,
-        joint_broad_spawner
+        joint_broad_spawner,
+        twist_mux,
+        twist_stamper
     ])
