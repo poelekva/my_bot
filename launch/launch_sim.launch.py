@@ -1,10 +1,12 @@
 import os
+import subprocess
 
 from ament_index_python.packages import get_package_share_directory
 
 
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
+from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument, RegisterEventHandler, OpaqueFunction
+from launch.event_handlers import OnShutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PythonExpression
 
@@ -123,8 +125,22 @@ def generate_launch_description():
         remappings=[('cmd_vel_in', '/cmd_vel_foxglove'),
                     ('cmd_vel_out', '/cmd_vel_ipad')],)
 
+    # Gazebo can deadlock while shutting down (rendering sensors), and since launch only signals the
+    # `sh -c ruby gz sim` wrapper, the real server gets orphaned and keeps publishing clock/tf.
+    # On shutdown, start a detached watchdog that gives Gazebo 5 s to exit gracefully, then SIGKILLs it.
+    # The [g] pattern stops pkill from matching the watchdog's own command line.
+    def _kill_gazebo_watchdog(context):
+        subprocess.Popen(['sh', '-c', 'sleep 5; pkill -9 -f "[g]z sim"'],
+                         start_new_session=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return []
+
+    gazebo_cleanup = RegisterEventHandler(
+        OnShutdown(on_shutdown=[OpaqueFunction(function=_kill_gazebo_watchdog)]))
+
     # Launch them all!
     return LaunchDescription([
+        gazebo_cleanup,
         rsp,
         world_arg,
         gui_arg,
