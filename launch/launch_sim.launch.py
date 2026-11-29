@@ -6,7 +6,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 
 from launch_ros.actions import Node
 
@@ -33,12 +33,24 @@ def generate_launch_description():
         default_value="empty.sdf",
         description='World to load'
         )
+    
+    gui = LaunchConfiguration('gui')
+
+    gui_arg = DeclareLaunchArgument(
+            'gui',
+            default_value='true',
+            description='Launch gazebo gui (true) or run headless server only (false)'
+            )
+
+    # '-s' tells gz sim to run the server only (no GUI)
+    server_only_flag = PythonExpression(["'' if '", gui, "'.lower() == 'true' else '-s '"])
 
     # Include the Gazebo launch file, provided by the ros_gz_sim package
+    #
     gazebo = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(
                     get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')]),
-                    launch_arguments={'gz_args': ['-s -r -v4 ', world], 'on_exit_shutdown': 'true'}.items()
+                    launch_arguments={'gz_args': ['-r -v4 ', server_only_flag, world], 'on_exit_shutdown': 'true'}.items()
              )
 
     # Run the spawner node from the ros_gz_sim package. The entity name doesn't really matter if you only have a single robot.
@@ -115,6 +127,7 @@ def generate_launch_description():
     return LaunchDescription([
         rsp,
         world_arg,
+        gui_arg,
         gazebo,
         spawn_entity,
         ros_gz_bridge,
