@@ -4,8 +4,8 @@
   <name>my_bot</name>
   <version>0.0.0</version>
   <description>Package description</description>
-  <maintainer> Pontus </maintainer>
-  <license>TODO: License declaration</license>
+  <maintainer email="poelekva@users.noreply.github.com">Pontus</maintainer>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

@@ -15,12 +15,13 @@ slam_toolbox:
     base_frame: base_footprint
     scan_topic: /scan
     use_map_saver: true
-    mode: localization #mapping 
+    mode: mapping # or: localization (needs map_file_name below)
 
-    # if you'd like to immediately start continuing a map at a given pose
-    # or at the dock, but they are mutually exclusive, if pose is given
-    # will use pose
-    map_file_name: /home/poelekva/dev_ws/my_map_serial
+    # To continue a previous map, or to localize against one with mode: localization,
+    # uncomment map_file_name and point it at a map serialized with the RViz SLAM plugin
+    # ("Serialize Map"). Give the path without extension, e.g. /path/to/my_map_serial.
+    # map_start_pose and map_start_at_dock are mutually exclusive; a given pose wins.
+    # map_file_name: /path/to/my_map_serial
     # map_start_pose: [0.0, 0.0, 0.0]
     map_start_at_dock: true
 

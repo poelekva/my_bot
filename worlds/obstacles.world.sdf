@@ -70,7 +70,7 @@
       <self_collide>false</self_collide>
     </model>
     <model name='cone'>
-      <pose>-0.51137299999999997 2.4569299999999998 0.5 5.2539899999999999e-17 -7.7132800000000005e-10 -5.6868199999999998e-23</pose>
+      <pose>-0.51137300362185478 2.4569299989264013 0.49999999602630407 2.1473467086168234e-09 -8.015173605257249e-09 -2.0724989958420801e-15</pose>
       <link name='cone_link'>
         <inertial>
           <inertia>
@@ -119,7 +119,7 @@
       <self_collide>false</self_collide>
     </model>
     <model name='cone_0'>
-      <pose>2.40802 0.46177299999999999 0.5 5.25415e-17 -7.7132800000000005e-10 -2.8937200000000001e-22</pose>
+      <pose>2.4080199963775346 0.46177299892633183 0.49999999602630407 2.1473467083931368e-09 -8.0151736056374824e-09 -2.0724694710082727e-15</pose>
       <link name='cone_link'>
         <inertial>
           <inertia>
@@ -168,7 +168,7 @@
       <self_collide>false</self_collide>
     </model>
     <model name='cylinder'>
-      <pose>-0.40685500000000002 -3.5459800000000001 0.49999900000000003 -1.7429700000000001e-21 3.8019800000000002e-19 -9.7167999999999996e-21</pose>
+      <pose>-0.40685500000000002 -3.5459800000000001 0.49999999631413172 2.364784979666923e-17 -6.7878873728039327e-18 4.9752461707504623e-18</pose>
       <link name='cylinder_link'>
         <inertial>
           <inertia>
@@ -217,7 +217,7 @@
       <self_collide>false</self_collide>
     </model>
     <model name='capsule'>
-      <pose>-2.41906 -0.47271600000000003 0.5 0 0 0</pose>
+      <pose>-2.41906 -0.47271600000000003 0.49999999020000274 0 0 0</pose>
       <link name='capsule_link'>
         <inertial>
           <inertia>
@@ -266,7 +266,7 @@
       <self_collide>false</self_collide>
     </model>
     <model name='capsule_0'>
-      <pose>2.5179800000000001 -2.6123500000000002 0.5 0 0 0</pose>
+      <pose>2.5179800000000001 -2.6123500000000002 0.49999999020000274 0 0 0</pose>
       <link name='capsule_link'>
         <inertial>
           <inertia>
@@ -315,7 +315,7 @@
       <self_collide>false</self_collide>
     </model>
     <model name='cylinder_0'>
-      <pose>4.4809999999999999 3.37608 0.49999900000000003 7.8144599999999999e-20 8.0070500000000004e-20 1.61319e-20</pose>
+      <pose>4.4809999999999999 3.37608 0.49999999631413172 2.7050718631730439e-17 -1.836493621811121e-17 3.04401315918104e-18</pose>
       <link name='cylinder_link'>
         <inertial>
           <inertia>
@@ -364,7 +364,7 @@
       <self_collide>false</self_collide>
     </model>
     <model name='cylinder_1'>
-      <pose>1.5564499999999999 4.5299100000000001 0.49999900000000003 1.9291600000000001e-20 -2.46758e-19 2.2945599999999999e-20</pose>
+      <pose>1.5564499999999999 4.5299100000000001 0.49999999631413172 -1.5732515932967873e-17 -2.4559765845517698e-18 2.2703448343434617e-18</pose>
       <link name='cylinder_link'>
         <inertial>
           <inertia>
@@ -412,486 +412,99 @@
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
-    <model name='Forklift'>
-      <link name='base_link'>
-        <visual name='base_visual'>
-          <geometry>
-            <mesh>
-              <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/forklift/1/files/base_visual.glb</uri>
-            </mesh>
-          </geometry>
-        </visual>
-        <collision name='forklift_b132_collider_cylinder'>
-          <pose>-0.455378 0.68462699999999999 0.285136 0 1.5707959999869179 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.28471600000000002</radius>
-              <length>0.224494</length>
-            </cylinder>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b129_collider_cylinder'>
-          <pose>-0.46544200000000002 -0.55744700000000003 0.22251899999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.238229</radius>
-              <length>0.16131599999999999</length>
-            </cylinder>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b128_collider_cylinder'>
-          <pose>0.45537899999999998 0.68462699999999999 0.285136 0 1.5707959999869179 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.28471600000000002</radius>
-              <length>0.224494</length>
-            </cylinder>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b125_collider_cylinder'>
-          <pose>0.46544200000000002 -0.55744700000000003 0.22251899999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.238229</radius>
-              <length>0.16131599999999999</length>
-            </cylinder>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b044_collider_box'>
-          <pose>0.26300699999999999 1.684895 0.14899999999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.034368000000000003 1.2191989999999999 0.127</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b094_collider_box'>
-          <pose>-0.26300699999999999 1.684895 0.14899999999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.034368000000000003 1.2191989999999999 0.127</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b094_collider_box.001'>
-          <pose>-0.26300699999999999 1.0874250000000001 0.39327499999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.52291900000000002 0.024257999999999998 0.127</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b044_collider_box.001'>
-          <pose>0.26300699999999999 1.087432 0.39327499999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.52291900000000002 0.024272999999999999 0.127</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b033_collider_box'>
-          <pose>0 1.0500769999999999 0.67422099999999996 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>1.039757 0.075838000000000003 1.084605</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b026_collider_box'>
-          <pose>0 -0.427481 0.58278700000000005 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.93852000000000002 0.89315500000000003 1.0922000000000001</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b026_collider_box.001'>
-          <pose>0 0.203739 0.38111800000000001 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.53518200000000005 1.345925 1.0922000000000001</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b140_collider_box'>
-          <pose>0 0.85101199999999999 1.063734 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>1.870128 0.22226399999999999 0.72116400000000003</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box'>
-          <pose>0 0.79891900000000005 1.9505399999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.034998000000000001 0.27738600000000002 0.74205399999999999</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.001'>
-          <pose>0 0.75669200000000003 1.823356 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.28845100000000001 0.15795799999999999 0.44035400000000002</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b140_collider_box.001'>
-          <pose>0 0.87804599999999999 0.87567899999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.22967000000000001 0.12958700000000001 0.87540600000000002</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.002'>
-          <pose>-0.00087299999999999997 0.515486 0.93015899999999996 1.5707960000000005 1.3089970000000024 1.5707960000000005</pose>
-          <geometry>
-            <box>
-              <size>0.660991 0.22015499999999999 0.243121</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_cylinder'>
-          <pose>0 0.33892600000000001 1.2583169999999999 2.8686936535897933 -3.4641020661940046e-07 -3.1415926535897931</pose>
-          <geometry>
-            <cylinder>
-              <radius>0.114914</radius>
-              <length>0.083364999999999995</length>
-            </cylinder>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b143_collider_box'>
-          <pose>0.20302799999999999 0.39578799999999997 1.1210180000000001 0.99232300000000007 -0.0004790000000000001 3.141591</pose>
-          <geometry>
-            <box>
-              <size>0.069019999999999998 0.36007099999999997 0.092191999999999996</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.003'>
-          <pose>-0.28476499999999999 0.46614499999999998 0.96622399999999997 -1.8813066535897931 -3.4641020661940036e-07 -3.1415926535897931</pose>
-          <geometry>
-            <box>
-              <size>0.075777999999999998 0.433645 0.070774000000000004</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.004'>
-          <pose>0 0.53814200000000001 0.94846699999999995 1.5707969999999998 -1.3292569999999999 -1.5707969999999993</pose>
-          <geometry>
-            <box>
-              <size>0.31879999999999997 0.14874799999999999 0.910215</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.005'>
-          <pose>-0.471358 -0.66606799999999999 1.553107 0 0 -1.5707959999999999</pose>
-          <geometry>
-            <box>
-              <size>0.062739000000000003 0.033000000000000002 1.0328440000000001</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.006'>
-          <pose>0.471358 -0.66606799999999999 1.553107 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>1.0328440000000001 0.062739000000000003 0.033000000000000002</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b142_collider_box'>
-          <pose>0 -0.17239199999999999 2.0599829999999999 -0.02306900000000001 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.98117900000000002 1.125203 0.115755</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.007'>
-          <pose>-0.47288999999999998 0.48102400000000001 1.3345689999999999 1.5707960000000012 1.3260610000000004 1.5707960000000014</pose>
-          <geometry>
-            <box>
-              <size>1.5005930000000001 0.074299000000000004 0.035400000000000001</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.008'>
-          <pose>0.47288999999999998 0.48102400000000001 1.3345689999999999 1.5707960000000012 1.3260610000000004 1.5707960000000014</pose>
-          <geometry>
-            <box>
-              <size>1.5005930000000001 0.074299000000000004 0.035400000000000001</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.009'>
-          <pose>0 -0.34320800000000001 1.1901679999999999 0 1.5707959999869179 0</pose>
-          <geometry>
-            <box>
-              <size>0.39911999999999997 0.16359199999999999 0.56128199999999995</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.010'>
-          <pose>0 0.53958300000000003 0.73471900000000001 -0.39372199999999985 0 -3.1415923071795868</pose>
-          <geometry>
-            <box>
-              <size>0.90227100000000005 0.74074499999999999 0.111237</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b140_collider_box.002'>
-          <pose>0 0.92769299999999999 0.409215 3.1415920000000002 0 0</pose>
-          <geometry>
-            <box>
-              <size>0.83467499999999994 0.20393500000000001 0.42351299999999997</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.011'>
-          <pose>0.472881 0.40540799999999999 1.3789210000000001 1.3592409999999999 -1.0587911840678754e-22 -3.1415923071795868</pose>
-          <geometry>
-            <box>
-              <size>0.016 0.19548399999999999 0.11207</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <collision name='forklift_b139_collider_box.012'>
-          <pose>-0.472881 0.40540799999999999 1.3789210000000001 1.0574519187752928e-15 1.3592410000000006 1.5707960000000012</pose>
-          <geometry>
-            <box>
-              <size>0.19548399999999999 0.016 0.11207</size>
-            </box>
-          </geometry>
-          <surface>
-            <friction>
-              <ode/>
-            </friction>
-            <bounce/>
-            <contact/>
-          </surface>
-        </collision>
-        <pose>0 0 0 0 0 0</pose>
+    <model name='cylinder_2'>
+      <pose>6.1276645443831459 -1.5872691966386516 0.5 0 0 0</pose>
+      <link name='cylinder_link'>
         <inertial>
-          <pose>0 0 0 0 0 0</pose>
-          <mass>1</mass>
           <inertia>
-            <ixx>1</ixx>
+            <ixx>0.14580000000000001</ixx>
             <ixy>0</ixy>
             <ixz>0</ixz>
-            <iyy>1</iyy>
+            <iyy>0.14580000000000001</iyy>
             <iyz>0</iyz>
-            <izz>1</izz>
+            <izz>0.125</izz>
           </inertia>
+          <mass>1</mass>
+          <pose>0 0 0 0 0 0</pose>
         </inertial>
+        <collision name='cylinder_collision'>
+          <geometry>
+            <cylinder>
+              <radius>0.5</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='cylinder_visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.5</radius>
+              <length>1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.300000012 0.300000012 0.300000012 1</ambient>
+            <diffuse>0.699999988 0.699999988 0.699999988 1</diffuse>
+            <specular>1 1 1 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
         <enable_wind>false</enable_wind>
       </link>
-      <pose>-4.4085682495368212 2.1473475896060248 -0.048899014550978025 -0.0073580636134433315 0.15754278041620118 -1.0526474966555162</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='box'>
+      <pose>-3.5491089705785019 2.3522756178548421 0.5 0 0 0</pose>
+      <link name='box_link'>
+        <inertial>
+          <inertia>
+            <ixx>0.16666</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.16666</iyy>
+            <iyz>0</iyz>
+            <izz>0.16666</izz>
+          </inertia>
+          <mass>1</mass>
+          <pose>0 0 0 0 0 0</pose>
+        </inertial>
+        <collision name='box_collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='box_visual'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.300000012 0.300000012 0.300000012 1</ambient>
+            <diffuse>0.699999988 0.699999988 0.699999988 1</diffuse>
+            <specular>1 1 1 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
       <static>false</static>
       <self_collide>false</self_collide>
     </model>

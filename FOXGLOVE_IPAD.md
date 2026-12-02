@@ -1,60 +1,79 @@
-# Foxglove on the iPad (wireless teleop + viewing)
+# Wireless teleop and visualisation from an iPad with Foxglove
 
-Laptop IP: `192.168.178.41` (fixed in the FRITZ!Box) · iPad: same Wi-Fi
+This guide shows how to drive the robot and view its sensors from an iPad (or any other device with a browser) using [Foxglove](https://foxglove.dev/). The iPad connects to `foxglove_bridge` running on the robot or laptop over an encrypted WebSocket (`wss://`). Safari requires `wss://` when the page itself is served over HTTPS.
 
-## Every time
+Throughout this guide, `<HOST_IP>` is the IP address of the machine running ROS (`hostname -I`). Giving that machine a fixed IP in your router makes life easier, because the certificate is tied to the IP.
 
-Terminal 1 – simulation (or real robot):
+## How the commands reach the robot
+
+```
+Foxglove Teleop panel ─► /cmd_vel_foxglove (Twist)
+        ─► twist_stamper ─► /cmd_vel_ipad (TwistStamped)
+        ─► twist_mux (priority 50) ─► /cmd_vel ─► diff_drive_controller
+```
+
+`twist_stamper` is needed because Foxglove publishes an unstamped `Twist`, while `twist_mux` and the controller expect `TwistStamped`. `launch_sim.launch.py` already starts both `twist_stamper` and `twist_mux`.
+
+## Every session
+
+Terminal 1: simulation (or the real robot)
 ```bash
 source ~/dev_ws/install/setup.bash
 ros2 launch my_bot launch_sim.launch.py
 ```
 
-Terminal 2 – Foxglove bridge with encryption (Safari needs wss://):
+Terminal 2: Foxglove bridge with TLS
 ```bash
 ros2 launch foxglove_bridge foxglove_bridge_launch.xml tls:=true \
   certfile:=$HOME/foxglove_certs/cert.pem keyfile:=$HOME/foxglove_certs/key.pem
 ```
 
-Terminal 3 – convert Foxglove's Twist to TwistStamped for twist_mux:
+On the iPad: Safari → [app.foxglove.dev](https://app.foxglove.dev) → **Open connection** → **Foxglove WebSocket** → `wss://<HOST_IP>:8765`.
+Add a **Teleop** panel, set its topic to `/cmd_vel_foxglove` and its publish rate to about 10 Hz.
+
+## One-time setup
+
+### 1. Packages
 ```bash
-ros2 run twist_stamper twist_stamper --ros-args \
-  -r cmd_vel_in:=/cmd_vel_foxglove -r cmd_vel_out:=/cmd_vel_ipad
+sudo apt install ros-jazzy-foxglove-bridge ros-jazzy-twist-stamper
 ```
 
-iPad – Safari → app.foxglove.dev → Open connection → **Foxglove WebSocket** →
-`wss://192.168.178.41:8765` (wss, not ws). Teleop panel topic: `/cmd_vel_foxglove`, rate ~10 Hz.
-
-## One-time setup (already done – only redo if something below changes)
-
-- Packages: `sudo apt install ros-jazzy-foxglove-bridge ros-jazzy-twist-stamper`
-- `config/twist_mux.yaml` has an input `cmd_vel_ipad` (timeout 0.5, own priority).
-- iPad Skjermtid → Internett-innhold allows `http://192.168.178.41` (else "blokkert av enhetsrestriksjoner").
-- Certificate in `~/foxglove_certs/` (cert.pem + key.pem), installed and trusted on the iPad:
-  Innstillinger → Generelt → Om → Sertifikatgodkjenning → "192.168.178.41" ON.
-
-### If the laptop IP changes or the certificate expires (825 days), make a new one
+### 2. Create a self-signed certificate for `<HOST_IP>`
 ```bash
-cd ~/foxglove_certs
+mkdir -p ~/foxglove_certs && cd ~/foxglove_certs
 openssl req -x509 -newkey rsa:2048 -nodes -days 825 \
-  -keyout key.pem -out cert.pem -subj "/CN=<NEW_IP>" \
-  -addext "subjectAltName=IP:<NEW_IP>" \
+  -keyout key.pem -out cert.pem -subj "/CN=<HOST_IP>" \
+  -addext "subjectAltName=IP:<HOST_IP>" \
   -addext "basicConstraints=critical,CA:TRUE" \
   -addext "extendedKeyUsage=serverAuth"
-mkdir -p ~/cert_share && cp cert.pem ~/cert_share/foxglove.crt
+```
+iOS accepts certificates that are valid for at most 825 days. Repeat this step if the certificate expires or the host IP changes.
+
+### 3. Install and trust the certificate on the iPad
+Serve **only the public certificate** (never `key.pem`):
+```bash
+mkdir -p ~/cert_share && cp ~/foxglove_certs/cert.pem ~/cert_share/foxglove.crt
 cd ~/cert_share && python3 -m http.server 8000      # Ctrl+C when done
 ```
-iPad: delete old profile (Generelt → VPN og enhetsadministrasjon) → Safari
-`http://<NEW_IP>:8000/foxglove.crt` → Tillat → Innstillinger → "Profil lastet ned" → Installer
-(within ~8 min) → Om → Sertifikatgodkjenning → switch ON → restart Safari.
-Never share key.pem – only the .crt.
+On the iPad:
+1. In Safari, open `http://<HOST_IP>:8000/foxglove.crt` and tap **Allow**.
+2. Go to **Settings → Profile Downloaded → Install** (within a few minutes, or the download expires).
+3. Go to **Settings → General → About → Certificate Trust Settings** and switch the new certificate **on**.
+4. Restart Safari.
 
-## Troubleshooting (bridge terminal tells you what's wrong)
+If you are replacing an old certificate, first remove the old profile under **Settings → General → VPN & Device Management**.
+
+### 4. Screen Time (only if web restrictions are enabled)
+If Screen Time limits web content, add `http://<HOST_IP>` as an allowed website. Otherwise Safari reports the page as blocked by device restrictions.
+
+## Troubleshooting
+
+The bridge terminal usually tells you what's wrong.
 
 | Bridge log / iPad shows | Meaning | Fix |
 |---|---|---|
-| Nothing in the log | iPad isn't reaching the laptop | Same Wi-Fi? Bridge running? Right IP (`hostname -I`)? |
-| "blokkert av enhetsrestriksjoner" | iPad Screen Time web filter | Allow the IP in Skjermtid |
-| `handshake failed` | Plain ws/http sent to the TLS bridge (or test page) | Use `wss://` in Foxglove |
-| `CertificateUnknown` | iPad doesn't trust the cert | Install profile + switch ON in Sertifikatgodkjenning, restart Safari |
-| Connects, but robot doesn't move | Message didn't reach the controller | `ros2 topic echo /cmd_vel_ipad`; is twist_stamper running? twist_mux input set? |
+| Nothing in the log | The iPad isn't reaching the host | Same network? Bridge running? Correct IP (`hostname -I`)? Firewall allowing port 8765? |
+| "Blocked by device restrictions" | Screen Time web filter | Allow `<HOST_IP>` in Screen Time |
+| `handshake failed` | Plain `ws://`/`http://` sent to the TLS bridge | Use `wss://` in Foxglove |
+| `CertificateUnknown` | The iPad doesn't trust the certificate | Install the profile, enable it in Certificate Trust Settings, restart Safari |
+| Connects, but the robot doesn't move | The command isn't reaching the controller | `ros2 topic echo /cmd_vel_ipad`. Is `twist_stamper` running? Is a higher-priority `twist_mux` input (keyboard, Nav2) active? |
